@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-tier-0: var(--tier-0);
+  --color-tier-1: var(--tier-1);
+  --color-tier-2: var(--tier-2);
+  --color-tier-3: var(--tier-3);
+  --color-tier-4: var(--tier-4);
+  --color-tier-5: var(--tier-5);
+  --color-tier-fg: var(--tier-fg);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Greymatter Nexus palette.
+   Cool graphite neutrals; oxblood "seal" for the single moment of authority (approval);
+   a functional R0-R5 scale that runs from quiet grey to deep seal red. */
+:root {
+  --radius: 0.25rem;
+  --background: #e8eaec;
+  --foreground: #14181c;
+  --card: #f4f5f6;
+  --card-foreground: #14181c;
+  --popover: #f4f5f6;
+  --popover-foreground: #14181c;
+  --primary: #7a1f2b;
+  --primary-foreground: #fbf4f5;
+  --secondary: #d7dbdf;
+  --secondary-foreground: #14181c;
+  --muted: #dde0e4;
+  --muted-foreground: #4b5560;
+  --accent: #d2d7dc;
+  --accent-foreground: #14181c;
+  --destructive: #a32018;
+  --border: #bcc3ca;
+  --input: #bcc3ca;
+  --ring: #7a1f2b;
+
+  --tier-0: #55616b;
+  --tier-1: #3f6585;
+  --tier-2: #85650c;
+  --tier-3: #a04a10;
+  --tier-4: #8a2433;
+  --tier-5: #4b0f1e;
+  --tier-fg: #ffffff;
+}
+
+.dark {
+  --background: #0f1215;
+  --foreground: #e6e9ec;
+  --card: #161a1e;
+  --card-foreground: #e6e9ec;
+  --popover: #161a1e;
+  --popover-foreground: #e6e9ec;
+  --primary: #d1707c;
+  --primary-foreground: #1b0a0d;
+  --secondary: #21272d;
+  --secondary-foreground: #e6e9ec;
+  --muted: #1c2126;
+  --muted-foreground: #9ba6b0;
+  --accent: #262d34;
+  --accent-foreground: #e6e9ec;
+  --destructive: #ef7a70;
+  --border: #2c343c;
+  --input: #2c343c;
+  --ring: #d1707c;
+
+  --tier-0: #9ba6b0;
+  --tier-1: #7fa6c9;
+  --tier-2: #d4ab3c;
+  --tier-3: #e48c4c;
+  --tier-4: #e0808c;
+  --tier-5: #f2a1ad;
+  --tier-fg: #0f1215;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
